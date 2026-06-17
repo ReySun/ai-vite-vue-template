@@ -1,27 +1,47 @@
 # vite-vue-template
 
-This template should help get you started developing with Vue 3 in Vite.
+[简体中文](./README-CN.md) | English
+
+A ready-to-use frontend tech stack template for **AI coding developers**.
+
+This template is designed to be dropped directly into AI-assisted workflows, with a minimal, modern, and opinionated setup that lets you focus on building features instead of configuring tooling.
+
+---
+
+## Tech Stack
+
+| Category         | Technology                                                           |
+| ---------------- | -------------------------------------------------------------------- |
+| Build Tool       | [Vite 8](https://vitejs.dev/)                                        |
+| Framework        | [Vue 3](https://vuejs.org/)                                          |
+| State Management | [Pinia](https://pinia.vuejs.org/)                                    |
+| Routing          | [Vue Router](https://router.vuejs.org/)                              |
+| UI Components    | [daisyUI 5](https://daisyui.com/)                                    |
+| CSS Framework    | [Tailwind CSS 4](https://tailwindcss.com/)                           |
+| Language         | [TypeScript 6](https://www.typescriptlang.org/)                      |
+| Linting          | [oxlint](https://oxc-project.github.io/docs/guide/usage/linter.html) |
+| Formatting       | [oxfmt](https://www.npmjs.com/package/oxfmt) (replaces Prettier)     |
+| Testing          | [Vitest](https://vitest.dev/) + [Playwright](https://playwright.dev) |
+
+---
+
+## Project-Scoped Skill: daisyui
+
+This project includes a project-scoped `daisyui` skill under `.claude/skills/daisyui/`.
+
+When generating HTML or JSX/Vue components, AI agents should reference this skill to ensure correct usage of daisyUI 5 class names, color rules, and component patterns.
+
+---
 
 ## Recommended IDE Setup
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- [VS Code](https://code.visualstudio.com/)
+- [Vue - Official](https://marketplace.visualstudio.com/items?itemName=Vue.volar) extension (and disable Vetur)
+- [OXC](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode) extension for linting and formatting
 
-## Recommended Browser Setup
+VSCode workspace settings are pre-configured for format-on-save using the OXC formatter.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
+---
 
 ## Project Setup
 
@@ -29,45 +49,57 @@ See [Vite Configuration Reference](https://vite.dev/config/).
 pnpm install
 ```
 
-### Compile and Hot-Reload for Development
+### Start Development Server
 
 ```sh
 pnpm dev
 ```
 
-### Type-Check, Compile and Minify for Production
+### Type-Check and Build for Production
 
 ```sh
 pnpm build
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+### Run Unit Tests
 
 ```sh
 pnpm test:unit
 ```
 
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
+### Run End-to-End Tests
 
 ```sh
 # Install browsers for the first run
 npx playwright install
 
-# When testing on CI, must build the project first
+# Build first when running on CI
 pnpm build
 
-# Runs the end-to-end tests
+# Run end-to-end tests
 pnpm test:e2e
-# Runs the tests only on Chromium
 pnpm test:e2e --project=chromium
-# Runs the tests of a specific file
 pnpm test:e2e tests/example.spec.ts
-# Runs the tests in debug mode
 pnpm test:e2e --debug
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+### Lint and Format
 
 ```sh
-pnpm lint
+pnpm lint      # Run oxlint + eslint
+pnpm format    # Format all files with oxfmt
 ```
+
+---
+
+## Notes for AI Developers
+
+- The `src/components/showcase/DaisyuiCase.vue` file is a temporary demo page showcasing daisyUI components. Remove `src/components/showcase/` and replace the usage in `App.vue` when starting a real project.
+- Formatting is enforced by `oxfmt` with the config in `oxfmt.config.ts`.
+- Tailwind CSS v4 is configured entirely through CSS. See `src/global.css`.
+
+---
+
+## License
+
+[MIT](./LICENSE)
