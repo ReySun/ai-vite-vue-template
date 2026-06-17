@@ -2,6 +2,30 @@
   "name": "ai-vite-vue-template",
   "version": "0.0.0",
   "private": true,
+  "description": "A ready-to-use frontend tech stack template for AI coding developers, powered by Vite 8, Vue 3, Pinia, Vue Router, Tailwind CSS 4, daisyUI 5, TypeScript 6, oxlint and oxfmt.",
+  "keywords": [
+    "ai-coding",
+    "daisyui",
+    "oxfmt",
+    "oxlint",
+    "pinia",
+    "tailwindcss",
+    "template",
+    "typescript",
+    "vite",
+    "vue-router",
+    "vue3"
+  ],
+  "homepage": "https://github.com/reysun/ai-vite-vue-template#readme",
+  "bugs": {
+    "url": "https://github.com/reysun/ai-vite-vue-template/issues"
+  },
+  "license": "MIT",
+  "author": "ReySun <reysun_sky@outlook.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/reysun/ai-vite-vue-template.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
