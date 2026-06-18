@@ -15,5 +15,9 @@
   "oxc.fmt.configPath": "oxfmt.config.ts",
   "[typescript]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
-  }
+  },
+  "tailwindCSS.includeLanguages": {
+    "vue": "html"
+  },
+  "tailwindCSS.experimental.configFile": "src/global.css"
 }
